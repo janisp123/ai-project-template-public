@@ -4,6 +4,14 @@ Create from this template, choose the intended visibility explicitly, and keep t
 
 The included [public-project.json](github-rulesets/public-project.json) requires PR flow and the `protocol` baseline. Add the project's actual check when it has software to test. No server steps are needed for a repo-only project.
 
+## Publish a static browser game without SSH
+
+1. Put only files meant for players in `site/` (start with `site/index.html`). Use relative links for game assets so they work from the GitHub project URL. Leave source, development tools and secrets outside `site/`. Never store secrets in a public repo.
+2. Once the owner has approved this release path, enable **Settings → Pages → Source → GitHub Actions**. Confirm that the `github-pages` environment accepts deployments from `main` only. GitHub does not copy these settings from a template.
+3. Require the game's actual checks in the branch ruleset before enabling automatic releases. The workflow packages only `site/` after a merge to `main`. If it was already merged when you enabled Pages, use **Actions → Publish static game → Run workflow → main** once. Check the real public URL and one game round before adding it to the portfolio.
+
+No VPS login, SSH key, runner on the server, or PowerShell is used. Use the default GitHub Pages URL for the quickest release. A branded subdomain is optional: verify domain ownership in GitHub, configure the exact subdomain in Pages, then point only that DNS record to the documented GitHub Pages target and confirm HTTPS. Do not repoint an existing game without a separate migration decision. For a bad release, revert the affected change through a checked PR; do not rerun an obsolete build. Apps with accounts, payments, or a backend need a separate approved deployment path.
+
 ## Before publishing a public website or game
 
 - Give each public project a recognizable share card: one static 1200 × 630 PNG or JPEG with a readable title and artwork that represents the page. A site with no public pages can skip this.

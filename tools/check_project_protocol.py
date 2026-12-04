@@ -9,4 +9,11 @@ assert spec["enforcement"] == "active" and not spec["bypass_actors"]
 rules = {rule["type"]: rule.get("parameters", {}) for rule in spec["rules"]}
 assert {"deletion", "non_fast_forward", "pull_request"} <= rules.keys()
 assert {"context": "protocol", "integration_id": 15368} in rules["required_status_checks"]["required_status_checks"]
+site = root / "site"
+if site.exists() or site.is_symlink():
+    assert not site.is_symlink() and site.is_dir(), "site must be a real directory"
+    for entry in site.rglob("*"):
+        assert not entry.is_symlink(), f"Symbolic link in public site: {entry.relative_to(root)}"
+        assert not entry.name.startswith("."), f"Hidden file or directory in public site: {entry.relative_to(root)}"
+    assert (site / "index.html").is_file(), "Public site requires site/index.html"
 print("PASS: Public project starter baseline")
