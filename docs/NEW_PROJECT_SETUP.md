@@ -4,6 +4,16 @@ Create from this template, choose the intended visibility explicitly, and keep t
 
 The included [public-project.json](github-rulesets/public-project.json) requires PR flow and the `protocol` baseline. Add the project's actual check when it has software to test. No server steps are needed for a repo-only project.
 
+## Publish a static browser game without SSH
+
+GitHub Pages is the default for static games. Do not generate any VPS key or ask the owner for a terminal step. If a game is explicitly assigned to the VPS, use that game's separately approved release target instead; never share credentials through this template.
+
+1. Put only files meant for players in `site/` (start with `site/index.html`). Use relative links for game assets so they work from the GitHub project URL. Add the standard [public build info control](PUBLIC_BUILD_INFO.md) to the landing page. Leave source, development tools and secrets outside `site/`. Never store secrets in a public repo.
+2. Once the owner has approved this release path, enable **Settings → Pages → Source → GitHub Actions**. Confirm that the `github-pages` environment accepts deployments from `pages-release` only. GitHub does not copy these settings from a template.
+3. Require the game's actual checks in the branch ruleset before enabling automatic releases. `M` merges checked changes into `main` and does not deploy. When the owner says `D`, fast-forward `pages-release` to the verified tip of `main`. The workflow runs only on that release branch and packages only `site/`; it rejects stale runs whose SHA is no longer the tip of `main`. Never force-push the release branch. Seed the release branch from the initial template commit, before adding the game, so it has no site until the first approved deployment. Check the real public URL and one game round before adding it to the portfolio.
+
+No VPS login, SSH key, runner on the server, or PowerShell is used. Use the default GitHub Pages URL for the quickest release. A branded subdomain is optional: verify domain ownership in GitHub, configure the exact subdomain in Pages, then point only that DNS record to the documented GitHub Pages target and confirm HTTPS. Do not repoint an existing game without a separate migration decision. For a bad release, revert the affected change through a checked PR; do not rerun an obsolete build. Apps with accounts, payments, or a backend need a separate approved deployment path.
+
 ## Before publishing a public website or game
 
 - Give each public project a recognizable share card: one static 1200 × 630 PNG or JPEG with a readable title and artwork that represents the page. A site with no public pages can skip this.
