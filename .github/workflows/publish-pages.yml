@@ -1,8 +1,7 @@
 name: Publish static game
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [pages-release]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/pages-release' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
