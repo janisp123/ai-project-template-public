@@ -4,6 +4,13 @@ Create from this template, choose the intended visibility explicitly, and keep t
 
 The included [public-project.json](github-rulesets/public-project.json) requires PR flow and the `protocol` baseline. Add the project's actual check when it has software to test. No server steps are needed for a repo-only project.
 
+## Choose and record the release target
+
+- Choose Pages for a static game if Pages is the intended host. If the owner selects a VPS, use the project's already approved, scoped release path. Accounts, backend changes, or migrations need a separately reviewed path. A template copy is not enrollment or approval.
+- In the new repo's `docs/WORK_CHECKPOINT.md`, record the production URL, whether Pages is preview or production, the release class, exact public build check and a link to the latest verification evidence. If the production target is still unknown, mark it unknown rather than assuming it.
+- Recheck the real production URL, exact build, and mobile entry point before calling anything live. A green check, merge, or Pages preview alone proves none of those. Include the small build-info control, a local favicon and the share-preview checks below from the first release.
+- This is the public-safe starter. For private hosting runbooks and incident evidence, use the authorized maintainers' private project index. Keep secrets, server internals, and historical operator commands out of public repos; link this public checklist from project checkpoints rather than copying it.
+
 ## Publish a static browser game without SSH
 
 GitHub Pages is the default for static games. Do not generate any VPS key or ask the owner for a terminal step. If a game is explicitly assigned to the VPS, use that game's separately approved release target instead; never share credentials through this template.
