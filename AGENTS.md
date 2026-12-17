@@ -2,7 +2,7 @@
 
 ## Execution focus (Owner, 2026-12-15)
 
-One explicit owner-selected objective per worker. Dot (`dt`), Chat (`chat`), Work (`cw`) and Codex (`codex`) are distinct workers. Owner STOP/PAUSE overrides old approvals and scheduled prompts. A wake is a notification, never task authority. Finish the current authorized objective and in-scope dependency steps; on a genuine blocker record one next action and park, without automatically switching projects or unrelated tasks. Backlog entries and historical evidence are navigation, not authorization. Read the compact current task/checkpoint first; verify exact PR and evidence. Preserve stronger project-specific security, privacy, independent review, CI and release gates.
+Use [execution continuity](docs/AGENT_PROTOCOL.md#execution-focus-owner-2026-12-15) for foreground selection and checkpointing. Verify current Owner scope, writer and project requirements first. STOP/PAUSE, read-only and stronger local safeguards remain binding.
 
 
 For a new project or a release question, start with [project setup](docs/NEW_PROJECT_SETUP.md#choose-and-record-the-release-target), then use the local checkpoint for the actual target and build check. This does not authorize deployment.
