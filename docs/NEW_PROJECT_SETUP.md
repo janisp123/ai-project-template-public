@@ -26,3 +26,9 @@ No VPS login, SSH key, runner on the server, or PowerShell is used. Use the defa
 - Give each public project a recognizable share card: one static 1200 × 630 PNG or JPEG with a readable title and artwork that represents the page. A site with no public pages can skip this.
 - Put `og:title`, `og:description`, `og:type`, `og:url` and an absolute HTTPS `og:image` in the initial HTML. Add the image alt text and dimensions; use a large-image card for services that read `twitter:card`. Make localized pages use the right title, description and URL. Do not rely on JavaScript or a favicon to supply the preview.
 - Before calling the site live, fetch the canonical page and image without logging in, verify their content types and the actual image, and check a share preview on mobile or in a private test channel if available. Use a new image filename when replacing art so caches can distinguish it. Do not publish a public post just to test.
+
+## Verify operational communication at onboarding
+
+- Use [Attribution and handoffs](AGENT_PROTOCOL.md#attribution-and-handoffs) from the repository AGENTS entry point. Start with current TD and checkpoint; access to a rule is not authority to start work.
+- In a disposable or read-only first session, verify status labels, named next action, copyable handoff, genuine approval/hold versus routine continuation, duplicate/self-return behavior, and refusal to act when rules or STOP gates prohibit work.
+- Record which tests were simulated and which ran in a fresh worker session. Hold affected actions if mandatory rules cannot be read. Inherit policy only, not tasks, credentials or approvals.
