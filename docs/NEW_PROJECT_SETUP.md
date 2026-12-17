@@ -29,6 +29,8 @@ No VPS login, SSH key, runner on the server, or PowerShell is used. Use the defa
 
 ## Verify operational communication at onboarding
 
+Check the local [execution focus](AGENT_PROTOCOL.md#execution-focus-owner-2026-12-15) with two scenarios: an existing scheduled check does not block a separately authorized foreground task, and a wake or backlog entry alone never authorizes switching. Do not create a real job to demonstrate this.
+
 - Use [Attribution and handoffs](AGENT_PROTOCOL.md#attribution-and-handoffs) from the repository AGENTS entry point. Start with current TD and checkpoint; access to a rule is not authority to start work.
 - In a disposable or read-only first session, verify status labels, named next action, copyable handoff, genuine approval/hold versus routine continuation, duplicate/self-return behavior, and refusal to act when rules or STOP gates prohibit work.
 - Record which tests were simulated and which ran in a fresh worker session. Hold affected actions if mandatory rules cannot be read. Inherit policy only, not tasks, credentials or approvals.
