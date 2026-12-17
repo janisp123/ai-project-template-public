@@ -24,6 +24,10 @@ Use remote `main:docs/TD_LIST.md` as the active task list. Use [the PR Conversat
 - Verify anti-framing, MIME-sniffing and referrer protections where supported. Document hosting limitations and any deliberate exception. Keep fixture and downloadable content synthetic and run PUBLIC-PRIVACY-001 on generated files as well.
 - Keep merge, staging and live publication separate. Do not deploy or change live configuration without explicit authorization for that target. After an approved release, verify the live response and record the evidence and any remaining gaps.
 
+## Engineering decisions
+
+Use the [local QUAL-001 rule](docs/AGENT_PROTOCOL.md#qual-001--engineering-priorities).
+
 ## Operational communication
 
 Use the local [Attribution and handoffs rule](docs/AGENT_PROTOCOL.md#attribution-and-handoffs) for operational reports, relay, approvals and worker onboarding. Retain all local safeguards.

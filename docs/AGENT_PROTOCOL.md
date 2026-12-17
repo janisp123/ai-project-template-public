@@ -25,7 +25,13 @@ Record ID · responsible worker · owner authorization/scope and finish line · 
 
 AGENTS.md holds permanent operating rules; the TD index holds task IDs, priorities and status links; WORK_CHECKPOINT.md holds the current objective, verified progress and next action; CHANGELOG.md preserves history; DECISIONS.md records durable decisions and lessons. Use the files already present; do not create optional history files solely for this protocol.  historical records and detached drafts are not active queues. When sources disagree, use current exact Git/CI/PR readbacks and the latest verified linked task evidence, while the newest explicit owner scope and STOP always control what may run.
 
+## QUAL-001 — Engineering priorities
+
+Choose the smallest reliable and reusable solution, not the smallest possible solution. Security, reliability and correctness, automation and independence, long-term maintainability, and reuse and extensibility come before efficiency and simplicity. Do not trade them away to reduce code size, file count, storage use or implementation time. Prefer proven reusable components and durable automation over recurring manual work; compare credible alternatives for material decisions, including lifecycle cost, recovery and testing. Measure real capacity requirements and reserve headroom rather than optimizing storage without evidence. Avoid speculative complexity. This does not expand authority or waive security, approval, STOP, read-only or release gates.
+
 ## Attribution and handoffs
+
+For engineering decisions, also use [QUAL-001](#qual-001--engineering-priorities).
 
 Use this public-safe communication guidance without exposing private project links, records or identifiers. Local rules can strengthen safety gates. This section supersedes older conflicting color labels and routine reapproval prompts, not security, privacy, testing, read-only, STOP or a technical hold.
 
