@@ -29,6 +29,8 @@ No VPS login, SSH key, runner on the server, or PowerShell is used. Use the defa
 
 ## Verify operational communication at onboarding
 
+Use the [execution focus](AGENT_PROTOCOL.md#execution-focus-owner-2026-12-15) to test: ready work runs now; only a genuine short dependency defaults to about two minutes where supported; fixed acceptance timing is preserved; and any necessary admin step is stated exactly without lifting a hold. Check that independent authorized work proceeds while a dependency waits.
+
 Read [QUAL-001](AGENT_PROTOCOL.md#qual-001--engineering-priorities) and test that a smaller fragile or manual option loses to a reliable reusable one, and that unnecessary complexity loses to an adequate simpler one. Check security and existing approval gates.
 
 Check the local [execution focus](AGENT_PROTOCOL.md#execution-focus-owner-2026-12-15) with two scenarios: an existing scheduled check does not block a separately authorized foreground task, and a wake or backlog entry alone never authorizes switching. Do not create a real job to demonstrate this.
